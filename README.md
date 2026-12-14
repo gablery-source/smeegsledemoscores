@@ -41,8 +41,7 @@ Each sport shows what its real live plugin shows:
   stays on screen before swapping to the next. Default 15.
 - **Auto-Play** — OFF by default = manual control (below). ON = occasional
   fake scoring events happen by themselves.
-- **Clock Speed Multiplier** — game clock speed vs real time. Default 5.
-  Set 1 for a real-time clock.
+- **Clock Speed Multiplier** — game clock speed vs real time. Default 1 = real time, counts down second by second. Raise it only if you want the game clock to run faster than real time.
 - Per sport: **Away Team / Home Team** abbreviations, **Away/Home Score**,
   **Period/Quarter/Inning/Half**, **Clock Minutes/Seconds**, **Detail Line**
   (hockey SOG, football down+distance, baseball half/outs/count).
@@ -119,3 +118,20 @@ Verified Dec 13, 2026 recheck against the real plugin READMEs:
 ship inside the hockey plugin's own `assets/pwhl_logos/`, which the demo
 also checks). `mlb_logos` follows the same pattern (not stated verbatim
 in the baseball README); abbreviation fallback covers any miss.
+
+## Remote scorekeeper feed (v1.2.0)
+
+Score from your phone, board follows — like the real plugins pulling ESPN,
+except you are the feed.
+
+1. Upload `scorekeeper.php` (in the scorekeeper folder of the delivery zip)
+   to your website root. Change the PIN at the top of the file first.
+2. On your phone open `https://www.smeegs3d.com/scorekeeper.php`, enter the
+   PIN, tap +/- or type the score, shots, period and clock, hit
+   **Update board**. It writes `score.json` next to itself.
+3. In the plugin settings turn on **Remote Scorekeeper Feed** and set
+   **Remote Feed URL** to `https://www.smeegs3d.com/score.json`.
+   The board checks every 5 seconds (adjustable).
+4. Turn the feed off and it is back to manual/auto-play exactly as before.
+   The clock only jumps when you send a new clock value; otherwise it
+   keeps ticking on the board.

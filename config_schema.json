@@ -27,11 +27,31 @@
     },
     "clock_speed": {
       "type": "number",
-      "default": 5,
+      "default": 1,
       "minimum": 0.1,
       "maximum": 60,
       "title": "Clock Speed Multiplier",
-      "description": "Game clock runs this many times faster than real time. 5 = a 20-minute period takes 4 real minutes. 1 = real time."
+      "description": "Game clock runs this many times faster than real time. 1 = real time, counts down second by second (default). 5 = a 20-minute period takes 4 real minutes."
+    },
+    "remote_feed_enabled": {
+      "type": "boolean",
+      "default": false,
+      "title": "Remote Scorekeeper Feed",
+      "description": "On = board reads score updates from the scorekeeper web page (Remote Feed URL) every few seconds. Off = manual/auto-play exactly as before."
+    },
+    "remote_feed_url": {
+      "type": "string",
+      "default": "https://www.smeegs3d.com/score.json",
+      "title": "Remote Feed URL",
+      "description": "URL of the score.json written by scorekeeper.php on your website."
+    },
+    "remote_poll_seconds": {
+      "type": "number",
+      "default": 5,
+      "minimum": 2,
+      "maximum": 60,
+      "title": "Remote Poll Seconds",
+      "description": "How often the board checks the scorekeeper feed."
     },
     "show_logos": {
       "type": "boolean",

@@ -2,7 +2,7 @@
   "author": "Smeeg's 3D Prints",
   "category": "Sports",
   "class_name": "DemoSportsPlugin",
-  "description": "DEMO ONLY: one plugin faking live games for NHL, NFL, MLB, NBA, MLS, La Liga, PWHL, WNBA and NCAA hockey/football/basketball for trade-show demos. Checkbox per sport, rotation, manual score control or auto-play. Not real scores, no network data.",
+  "description": "DEMO ONLY: one plugin faking live games for NHL, NFL, MLB, NBA, MLS, La Liga, PWHL, WNBA and NCAA hockey/football/basketball for trade-show demos. Checkbox per sport, rotation, manual score control or auto-play. Not real scores. Optional remote scorekeeper feed from your own website.",
   "display_modes": [
     "demo_sports_live"
   ],
@@ -16,5 +16,5 @@
     "trade-show"
   ],
   "update_interval": 1,
-  "version": "1.1.1"
+  "version": "1.2.0"
 }

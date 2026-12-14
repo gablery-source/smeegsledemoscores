@@ -14,7 +14,7 @@ it in settings (live-updates, no reset). Auto-play toggle adds occasional
 scoring events. No network, no real scores. Separate add-on; does not
 modify LEDMatrix core code.
 """
-import logging, os, random, time
+import json, logging, os, random, time, urllib.request
 from typing import Any, Dict, Optional
 from PIL import Image, ImageDraw
 try:
@@ -104,6 +104,8 @@ class DemoSportsPlugin(BasePlugin):
         self._index = 0
         self._logo_cache = {}
         self.games = {k: self._start_state(k) for k in ORDER}
+        self._remote_last_poll = 0.0
+        self._remote_last = {}
 
     def _now(self):
         return time.monotonic()
@@ -247,6 +249,67 @@ class DemoSportsPlugin(BasePlugin):
         self._logo_cache[ck] = logo
         return logo
 
+
+    # ---- remote scorekeeper feed ---------------------------------------
+    def _poll_remote(self, now):
+        """Read score JSON from the scorekeeper web page, if enabled.
+
+        Feed format (flat, one game):
+          {"league":"nhl","away":"STL","home":"VGK","away_score":1,
+           "home_score":2,"period":2,"clock_seconds":600,
+           "shots_away":14,"shots_home":17,"detail":"SOG 14-17"}
+        or {"games":{"nhl":{...},"nfl":{...}}}. Only fields present are
+        applied; clock is applied only when its value changes, so the
+        board clock keeps ticking between scorekeeper updates.
+        """
+        if not self._cfg_bool("remote_feed_enabled", False):
+            return
+        poll = max(2.0, self._cfg_float("remote_poll_seconds", 5))
+        if now - self._remote_last_poll < poll:
+            return
+        self._remote_last_poll = now
+        url = str(self._cfg("remote_feed_url", "") or "").strip()
+        if not url:
+            return
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "LEDMatrix-DemoSports"})
+            with urllib.request.urlopen(req, timeout=3) as resp:
+                data = json.loads(resp.read().decode("utf-8", "replace"))
+        except Exception as e:
+            self.logger.warning("demo-sports: remote feed %s failed: %s", url, e)
+            return
+        games = data.get("games") if isinstance(data, dict) else None
+        if not isinstance(games, dict):
+            league = str(data.get("league", "nhl")).lower() if isinstance(data, dict) else "nhl"
+            games = {league: data} if isinstance(data, dict) else {}
+        for key, upd in games.items():
+            key = str(key).lower()
+            if key not in self.games or not isinstance(upd, dict):
+                continue
+            g = self.games[key]
+            last = self._remote_last.setdefault(key, {})
+            for field in ("away", "home"):
+                if field in upd:
+                    g[field] = str(upd[field])[:4].upper()
+            for field in ("away_score", "home_score", "period"):
+                if field in upd:
+                    try:
+                        g[field] = max(0, min(999, int(float(upd[field]))))
+                    except (TypeError, ValueError):
+                        pass
+            if "detail" in upd:
+                g["detail"] = str(upd["detail"])[:18].upper()
+            elif "shots_away" in upd and "shots_home" in upd:
+                g["detail"] = "SOG %s-%s" % (upd["shots_away"], upd["shots_home"])
+            if "clock_seconds" in upd and upd["clock_seconds"] != last.get("clock_seconds"):
+                try:
+                    g["clock"] = max(0.0, float(upd["clock_seconds"]))
+                    g["final"] = False
+                    g["final_since"] = None
+                except (TypeError, ValueError):
+                    pass
+            last.update(upd)
+
     # ---- simulation -------------------------------------------------------
     def _advance(self):
         now = self._now()
@@ -257,9 +320,10 @@ class DemoSportsPlugin(BasePlugin):
         if now - self._rotate_since >= rot:
             self._index = (self._index + 1) % len(self.active_leagues())
             self._rotate_since = now
+        self._poll_remote(now)
         if elapsed <= 0:
             return
-        speed = max(0.1, self._cfg_float("clock_speed", 5))
+        speed = max(0.1, self._cfg_float("clock_speed", 1))
         gs = elapsed * speed
         auto = self._cfg_bool("auto_play", False)
         for key in self.active_leagues():
