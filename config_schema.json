@@ -41,7 +41,7 @@
     },
     "remote_feed_url": {
       "type": "string",
-      "default": "https://www.smeegs3d.com/score.json",
+      "default": "http://www.smeegsrepairs.com/score.json",
       "title": "Remote Feed URL",
       "description": "URL of the score.json written by scorekeeper.php on your website."
     },
