@@ -1,0 +1,817 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Demo Sports (Fake Live Games)",
+  "description": "DEMO ONLY - fake games for showing the board at shows. Not real scores.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "title": "Enabled",
+      "description": "Turn the fake demo games on or off."
+    },
+    "rotation_seconds": {
+      "type": "number",
+      "default": 15,
+      "minimum": 3,
+      "maximum": 300,
+      "title": "Rotation Duration (seconds per sport)",
+      "description": "How long each checked sport stays on screen before swapping to the next checked sport."
+    },
+    "auto_play": {
+      "type": "boolean",
+      "default": false,
+      "title": "Auto-Play (fake scoring events)",
+      "description": "Off (default) = manual control: clock ticks, score only changes when you change it here. On = occasional fake scoring events happen by themselves."
+    },
+    "clock_speed": {
+      "type": "number",
+      "default": 5,
+      "minimum": 0.1,
+      "maximum": 60,
+      "title": "Clock Speed Multiplier",
+      "description": "Game clock runs this many times faster than real time. 5 = a 20-minute period takes 4 real minutes. 1 = real time."
+    },
+    "show_logos": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show Team Logos",
+      "description": "Draw logos from the same cache the real plugins use (assets/sports/<league>_logos/<ABBR>.png). Missing logo = abbreviation drawn."
+    },
+    "show_demo_label": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show DEMO Label",
+      "description": "Small DEMO tag so nobody mistakes it for a real score."
+    },
+    "logo_dir": {
+      "type": "string",
+      "default": "",
+      "title": "Logo Folder Override (optional)",
+      "description": "Leave blank for assets/sports under the LEDMatrix folder."
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 300,
+      "minimum": 5,
+      "maximum": 3600,
+      "title": "Display Duration (seconds)",
+      "description": "How long this plugin holds the panel each turn in the LEDMatrix rotation. For a show, set it long and turn other plugins off; sports rotate inside it per Rotation Duration."
+    },
+    "mlb_bases": {
+      "type": "string",
+      "default": "101",
+      "title": "MLB Runners On Base (1st,2nd,3rd)",
+      "description": "Three characters, 1 = runner on. 101 = runners on 1st and 3rd."
+    },
+    "show_nhl": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show NHL",
+      "description": "Include fake NHL in the rotation."
+    },
+    "nhl_away_team": {
+      "type": "string",
+      "default": "STL",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NHL Away Team",
+      "description": "Away team abbreviation for NHL."
+    },
+    "nhl_home_team": {
+      "type": "string",
+      "default": "VGK",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NHL Home Team",
+      "description": "Home team abbreviation for NHL. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "nhl_away_score": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NHL Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "nhl_home_score": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NHL Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "nhl_period": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "NHL Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "nhl_clock_minutes": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "NHL Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "nhl_clock_seconds": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "NHL Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "nhl_detail": {
+      "type": "string",
+      "default": "SOG 14-17",
+      "title": "NHL Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_nfl": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show NFL",
+      "description": "Include fake NFL in the rotation."
+    },
+    "nfl_away_team": {
+      "type": "string",
+      "default": "CHI",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NFL Away Team",
+      "description": "Away team abbreviation for NFL."
+    },
+    "nfl_home_team": {
+      "type": "string",
+      "default": "GB",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NFL Home Team",
+      "description": "Home team abbreviation for NFL. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "nfl_away_score": {
+      "type": "integer",
+      "default": 14,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NFL Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "nfl_home_score": {
+      "type": "integer",
+      "default": 17,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NFL Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "nfl_period": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "NFL Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "nfl_clock_minutes": {
+      "type": "integer",
+      "default": 8,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "NFL Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "nfl_clock_seconds": {
+      "type": "integer",
+      "default": 24,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "NFL Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "nfl_detail": {
+      "type": "string",
+      "default": "2ND+6 HOME BALL",
+      "title": "NFL Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_mlb": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show MLB",
+      "description": "Include fake MLB in the rotation."
+    },
+    "mlb_away_team": {
+      "type": "string",
+      "default": "CHC",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "MLB Away Team",
+      "description": "Away team abbreviation for MLB."
+    },
+    "mlb_home_team": {
+      "type": "string",
+      "default": "MIL",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "MLB Home Team",
+      "description": "Home team abbreviation for MLB. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "mlb_away_score": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "MLB Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "mlb_home_score": {
+      "type": "integer",
+      "default": 4,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "MLB Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "mlb_period": {
+      "type": "integer",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "MLB Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "mlb_clock_minutes": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "MLB Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "mlb_clock_seconds": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "MLB Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "mlb_detail": {
+      "type": "string",
+      "default": "BOT 1 OUT 2-1",
+      "title": "MLB Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_nba": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show NBA",
+      "description": "Include fake NBA in the rotation."
+    },
+    "nba_away_team": {
+      "type": "string",
+      "default": "CHI",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NBA Away Team",
+      "description": "Away team abbreviation for NBA."
+    },
+    "nba_home_team": {
+      "type": "string",
+      "default": "MIL",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NBA Home Team",
+      "description": "Home team abbreviation for NBA. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "nba_away_score": {
+      "type": "integer",
+      "default": 78,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NBA Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "nba_home_score": {
+      "type": "integer",
+      "default": 82,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NBA Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "nba_period": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "NBA Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "nba_clock_minutes": {
+      "type": "integer",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "NBA Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "nba_clock_seconds": {
+      "type": "integer",
+      "default": 12,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "NBA Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "nba_detail": {
+      "type": "string",
+      "default": "",
+      "title": "NBA Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_mls": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show MLS",
+      "description": "Include fake MLS in the rotation."
+    },
+    "mls_away_team": {
+      "type": "string",
+      "default": "CHI",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "MLS Away Team",
+      "description": "Away team abbreviation for MLS."
+    },
+    "mls_home_team": {
+      "type": "string",
+      "default": "MIN",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "MLS Home Team",
+      "description": "Home team abbreviation for MLS. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "mls_away_score": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "MLS Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "mls_home_score": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "MLS Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "mls_period": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "MLS Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "mls_clock_minutes": {
+      "type": "integer",
+      "default": 67,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "MLS Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "mls_clock_seconds": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "MLS Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "mls_detail": {
+      "type": "string",
+      "default": "",
+      "title": "MLS Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_laliga": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show La Liga",
+      "description": "Include fake La Liga in the rotation."
+    },
+    "laliga_away_team": {
+      "type": "string",
+      "default": "BAR",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "La Liga Away Team",
+      "description": "Away team abbreviation for La Liga."
+    },
+    "laliga_home_team": {
+      "type": "string",
+      "default": "RMA",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "La Liga Home Team",
+      "description": "Home team abbreviation for La Liga. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "laliga_away_score": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "La Liga Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "laliga_home_score": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "La Liga Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "laliga_period": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "La Liga Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "laliga_clock_minutes": {
+      "type": "integer",
+      "default": 63,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "La Liga Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "laliga_clock_seconds": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "La Liga Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "laliga_detail": {
+      "type": "string",
+      "default": "",
+      "title": "La Liga Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_pwhl": {
+      "type": "boolean",
+      "default": false,
+      "title": "Show PWHL",
+      "description": "Include fake PWHL in the rotation."
+    },
+    "pwhl_away_team": {
+      "type": "string",
+      "default": "TOR",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "PWHL Away Team",
+      "description": "Away team abbreviation for PWHL."
+    },
+    "pwhl_home_team": {
+      "type": "string",
+      "default": "MIN",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "PWHL Home Team",
+      "description": "Home team abbreviation for PWHL. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "pwhl_away_score": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "PWHL Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "pwhl_home_score": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "PWHL Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "pwhl_period": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "PWHL Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "pwhl_clock_minutes": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "PWHL Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "pwhl_clock_seconds": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "PWHL Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "pwhl_detail": {
+      "type": "string",
+      "default": "SOG 12-15",
+      "title": "PWHL Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_ncaa_hockey": {
+      "type": "boolean",
+      "default": false,
+      "title": "Show NCAA HKY",
+      "description": "Include fake NCAA HKY in the rotation."
+    },
+    "ncaa_hockey_away_team": {
+      "type": "string",
+      "default": "MIN",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NCAA HKY Away Team",
+      "description": "Away team abbreviation for NCAA HKY."
+    },
+    "ncaa_hockey_home_team": {
+      "type": "string",
+      "default": "WISC",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NCAA HKY Home Team",
+      "description": "Home team abbreviation for NCAA HKY. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "ncaa_hockey_away_score": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NCAA HKY Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "ncaa_hockey_home_score": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NCAA HKY Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "ncaa_hockey_period": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "NCAA HKY Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "ncaa_hockey_clock_minutes": {
+      "type": "integer",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "NCAA HKY Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "ncaa_hockey_clock_seconds": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "NCAA HKY Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "ncaa_hockey_detail": {
+      "type": "string",
+      "default": "SOG 13-16",
+      "title": "NCAA HKY Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_ncaa_football": {
+      "type": "boolean",
+      "default": false,
+      "title": "Show NCAA FB",
+      "description": "Include fake NCAA FB in the rotation."
+    },
+    "ncaa_football_away_team": {
+      "type": "string",
+      "default": "MICH",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NCAA FB Away Team",
+      "description": "Away team abbreviation for NCAA FB."
+    },
+    "ncaa_football_home_team": {
+      "type": "string",
+      "default": "WISC",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NCAA FB Home Team",
+      "description": "Home team abbreviation for NCAA FB. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "ncaa_football_away_score": {
+      "type": "integer",
+      "default": 14,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NCAA FB Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "ncaa_football_home_score": {
+      "type": "integer",
+      "default": 17,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NCAA FB Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "ncaa_football_period": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "NCAA FB Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "ncaa_football_clock_minutes": {
+      "type": "integer",
+      "default": 8,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "NCAA FB Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "ncaa_football_clock_seconds": {
+      "type": "integer",
+      "default": 24,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "NCAA FB Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "ncaa_football_detail": {
+      "type": "string",
+      "default": "2ND+6 HOME BALL",
+      "title": "NCAA FB Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_ncaa_basketball": {
+      "type": "boolean",
+      "default": false,
+      "title": "Show NCAA BB",
+      "description": "Include fake NCAA BB in the rotation."
+    },
+    "ncaa_basketball_away_team": {
+      "type": "string",
+      "default": "MICH",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NCAA BB Away Team",
+      "description": "Away team abbreviation for NCAA BB."
+    },
+    "ncaa_basketball_home_team": {
+      "type": "string",
+      "default": "WISC",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "NCAA BB Home Team",
+      "description": "Home team abbreviation for NCAA BB. Home team is drawn prominent (gold, underlined) - put the customer's team here."
+    },
+    "ncaa_basketball_away_score": {
+      "type": "integer",
+      "default": 58,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NCAA BB Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "ncaa_basketball_home_score": {
+      "type": "integer",
+      "default": 61,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "NCAA BB Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "ncaa_basketball_period": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 12,
+      "title": "NCAA BB Period/Quarter/Inning/Half",
+      "description": "Current period (hockey), quarter (football/basketball), inning (baseball), half (soccer)."
+    },
+    "ncaa_basketball_clock_minutes": {
+      "type": "integer",
+      "default": 8,
+      "minimum": 0,
+      "maximum": 99,
+      "title": "NCAA BB Clock Minutes",
+      "description": "Minutes left (soccer: match minute; baseball: unused)."
+    },
+    "ncaa_basketball_clock_seconds": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 59,
+      "title": "NCAA BB Clock Seconds",
+      "description": "Seconds part of the clock."
+    },
+    "ncaa_basketball_detail": {
+      "type": "string",
+      "default": "",
+      "title": "NCAA BB Detail Line",
+      "description": "Hockey: SOG 14-17. Football: down + distance like 2ND + 6. Baseball: BOT 1 OUT 2-1 (half, outs, count)."
+    },
+    "show_wnba": {
+      "type": "boolean",
+      "default": false,
+      "title": "Show WNBA",
+      "description": "Include fake WNBA (women's basketball) in the rotation."
+    },
+    "wnba_away_team": {
+      "type": "string",
+      "default": "NY",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "WNBA Away Team",
+      "description": "Away Team abbreviation for WNBA."
+    },
+    "wnba_home_team": {
+      "type": "string",
+      "default": "MIN",
+      "minLength": 2,
+      "maxLength": 4,
+      "title": "WNBA Home Team",
+      "description": "Home Team abbreviation for WNBA. Home team drawn prominent."
+    },
+    "wnba_away_score": {
+      "type": "integer",
+      "default": 68,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "WNBA Away Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "wnba_home_score": {
+      "type": "integer",
+      "default": 71,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "WNBA Home Score",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "wnba_period": {
+      "type": "integer",
+      "default": 4,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "WNBA Period/Quarter/Inning/Half",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "wnba_clock_minutes": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "WNBA Clock Minutes",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "wnba_clock_seconds": {
+      "type": "integer",
+      "default": 45,
+      "minimum": 0,
+      "maximum": 999,
+      "title": "WNBA Clock Seconds",
+      "description": "Change while showing: board live-updates, no reset."
+    },
+    "wnba_detail": {
+      "type": "string",
+      "default": "",
+      "title": "WNBA Detail Line",
+      "description": "Optional detail line."
+    }
+  }
+}
